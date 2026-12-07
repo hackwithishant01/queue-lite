@@ -8,7 +8,7 @@ database_name = "queuelite-db"
 database_id = "339efdd4-d97b-42fd-87b5-e72f87a525d9"
 
 [vars]
-PAGES_ORIGIN = "http://localhost:8788"
+PAGES_ORIGIN = "https://queue-lite.pages.dev"
 SESSION_TTL_SECONDS = "28800"
 
 [triggers]
