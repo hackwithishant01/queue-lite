@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="api-base" content="">
+<title>Shop - QueueLite</title><link rel="stylesheet" href="/css/styles.css">
+</head><body>
+<div class="topbar"><div class="brand"><div class="brand-mark" id="shopInitials">QL</div><div><div id="shopName">QueueLite</div><small id="shopAddress"></small></div></div></div>
+<main class="container">
+  <div class="search-row"><input id="search" class="field" placeholder="Search products" aria-label="Search products"><select id="category" class="field" aria-label="Category"><option value="">All categories</option></select></div>
+  <div class="grid store-grid">
+    <section><div id="products" class="products"></div></section>
+    <aside class="card card-pad cart">
+      <h2>Your cart</h2><div id="cartLines"></div>
+      <div class="total"><span>Estimated total</span><span id="cartTotal">₹0.00</span></div>
+      <label class="label">Name<input id="customerName" class="field" maxlength="80" required></label>
+      <label class="label" style="margin-top:10px">Optional contact<input id="contact" class="field" maxlength="40"></label>
+      <button id="checkout" class="btn btn-primary" style="width:100%;margin-top:14px">Place order</button>
+      <button id="clearCart" class="btn" style="width:100%;margin-top:8px">Clear cart</button>
+    </aside>
+  </div>
+</main>
+<script type="module" src="/js/shop.js"></script>
+</body></html>

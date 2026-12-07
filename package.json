@@ -1,0 +1,21 @@
+{
+  "name": "queuelite",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "dev:web": "node scripts/dev-server.mjs",
+    "deploy": "wrangler deploy",
+    "test": "node --test tests/*.test.js",
+    "db:migrate": "wrangler d1 migrations apply queuelite-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply queuelite-db --remote",
+    "provision": "node scripts/provision.mjs"
+  },
+  "devDependencies": {
+    "better-sqlite3": "^13.2.0",
+    "wrangler": "^4.54.0"
+  },
+  "dependencies": {
+    "qrcode-generator": "^2.0.4"
+  }
+}

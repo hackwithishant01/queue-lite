@@ -1,0 +1,15 @@
+name = "queuelite-api"
+main = "worker/src/index.js"
+compatibility_date = "2026-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "queuelite-db"
+database_id = "replace-with-d1-database-id"
+
+[vars]
+PAGES_ORIGIN = "http://localhost:8788"
+SESSION_TTL_SECONDS = "28800"
+
+[triggers]
+crons = ["*/5 * * * *"]

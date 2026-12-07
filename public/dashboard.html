@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="api-base" content=""><title>Dashboard - QueueLite</title><link rel="stylesheet" href="/css/styles.css">
+</head><body><div class="dashboard">
+<aside class="sidebar"><div class="brand" style="color:white;margin-bottom:16px"><div class="brand-mark">QL</div><span>QueueLite</span></div>
+<a class="active" href="#overview">Overview</a><a href="#products">Products</a><a href="#orders">Orders</a><a href="#walkin">Walk-in sale</a><a href="#qr">QR code</a><a id="logout" href="#">Logout</a></aside>
+<main class="main">
+<section id="overview"><h1>Dashboard</h1><div id="stats" class="grid stats"></div></section>
+<section id="products" class="card card-pad" style="margin-top:18px"><h2>Products & inventory</h2>
+<div class="form-grid">
+<label class="label">Name<input id="productName" class="field"></label>
+<label class="label">Unit<input id="productUnit" class="field" placeholder="kg / litre / piece"></label>
+<label class="label">Price (paise)<input id="productPrice" type="number" min="0" class="field"></label>
+<label class="label">Opening stock<input id="productStock" type="number" min="0" class="field"></label>
+<label class="label">Low-stock threshold<input id="productLow" type="number" min="0" class="field" value="5"></label>
+<label class="label">Description<input id="productDescription" class="field"></label>
+</div><button id="addProduct" class="btn btn-primary" style="margin-top:12px">Add product</button>
+<div class="table-wrap" style="margin-top:16px"><table><thead><tr><th>Product</th><th>On hand</th><th>Reserved</th><th>Available</th><th>Price</th><th>Actions</th></tr></thead><tbody id="productRows"></tbody></table></div>
+</section>
+<section id="orders" class="card card-pad" style="margin-top:18px"><h2>Active queue</h2><div class="table-wrap"><table><thead><tr><th>Token</th><th>Status</th><th>Placed</th><th>Expires</th><th>Total</th><th>Action</th></tr></thead><tbody id="orderRows"></tbody></table></div></section>
+<section id="walkin" class="card card-pad" style="margin-top:18px"><h2>Walk-in sale</h2>
+<div class="form-grid"><label class="label">Product ID<input id="walkProduct" class="field"></label><label class="label">Quantity<input id="walkQuantity" type="number" min="1" class="field" value="1"></label></div>
+<button id="walkSubmit" class="btn btn-primary" style="margin-top:12px">Record sale</button></section>
+<section id="qr" class="card card-pad" style="margin-top:18px"><h2>Shop QR code</h2><img id="qrImage" alt="Shop QR code" style="max-width:280px;width:100%"><p><a id="downloadQr" class="btn" download="queuelite-qr.svg" href="#">Download SVG</a></p></section>
+</main></div><script type="module" src="/js/dashboard.js"></script></body></html>

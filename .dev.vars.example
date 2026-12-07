@@ -1,0 +1,2 @@
+PAGES_ORIGIN=http://localhost:8788
+EXPIRE_SECRET=replace-with-a-random-local-expiry-secret
