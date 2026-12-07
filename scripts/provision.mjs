@@ -1,5 +1,8 @@
 import { spawnSync } from "node:child_process";
 import crypto from "node:crypto";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 
 function arg(name) {
   const index = process.argv.indexOf(`--${name}`);
@@ -31,7 +34,11 @@ const sql = [
   `INSERT OR REPLACE INTO shopkeeper_accounts (id,shop_id,username,password_hash) VALUES ('${accountId}','${shopId.replace(/'/g,"''")}','${username.toLowerCase().replace(/'/g,"''")}','${passwordHash}');`
 ].join("\n");
 
-const args = ["wrangler","d1","execute","queuelite-db",remote?"--remote":"--local","--command",sql];
-const result = spawnSync("npx", args, { stdio:"inherit", shell:true });
+const tempFile = path.join(os.tmpdir(), `queuelite-provision-${process.pid}.sql`);
+fs.writeFileSync(tempFile, sql, "utf8");
+const args = ["wrangler","d1","execute","queuelite-db",remote?"--remote":"--local","--file",tempFile];
+const executable = process.platform === "win32" ? "npx.cmd" : "npx";
+const result = spawnSync(executable, args, { stdio:"inherit", shell:false });
+fs.unlinkSync(tempFile);
 if (result.status !== 0) process.exit(result.status || 1);
 console.log(`Provisioned shopkeeper '${username}' for shop '${shopId}'.`);
